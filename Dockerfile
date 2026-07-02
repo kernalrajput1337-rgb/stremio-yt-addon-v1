@@ -28,6 +28,9 @@ ENV NODE_ENV=production
 ENV PORT=3000
 # Bind to all interfaces so Render's router can reach the server.
 ENV HOSTNAME=0.0.0.0
+# SQLite database location inside the container. Prisma reads this env var
+# in prisma/schema.prisma. Must be in a writable directory (we mkdir /app/db).
+ENV DATABASE_URL=file:/app/db/custom.db
 
 # Copy only what we need from the builder
 COPY --from=builder /app/package.json ./
