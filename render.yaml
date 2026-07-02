@@ -1,0 +1,33 @@
+# Render Blueprint — see https://render.com/docs/blueprint-spec
+# Push this repo to GitHub, then go to:
+#   https://dashboard.render.com/blueprints
+# and connect your repo. Render will read this file and create the service.
+
+services:
+  - type: web
+    name: youtube-stremio-addon
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /manifest.json
+    autoDeploy: true
+    envVars:
+      # Render sets PORT automatically — the server reads it.
+      - key: NODE_ENV
+        value: production
+      - key: HOSTNAME
+        value: 0.0.0.0
+      # --- Addon configuration (set these in the Render dashboard) ---
+      - key: ADDON_NAME
+        value: YT Streams
+      - key: CHANNELS
+        # JSON array: [{"id":"UCxxxxx","name":"Channel Name"}]
+        # Or comma-separated IDs: UCxxxxx,UCyyyyy
+        sync: false
+      - key: YT_COOKIE
+        # Paste your YouTube cookie here (from Cookie-Editor export)
+        sync: false
+      - key: ENABLE_SEARCH
+        value: "true"
+      - key: ENABLE_AUDIO_ONLY
+        value: "true"
